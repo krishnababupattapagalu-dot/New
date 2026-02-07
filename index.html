@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Playfair Display',serif;
+  background:#fff0f5;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+section{
+  display:none;
+  padding:30px;
+  min-height:100vh;
+}
+
+.active{display:block;}
+
+button{
+  padding:14px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  margin:10px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  transition:transform 0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+img{
+  max-width:90%;
+  max-height:70vh;
+  border-radius:20px;
+  margin:20px auto;
+  animation:zoom 5s infinite alternate;
+}
+
+@keyframes zoom{
+  from{transform:scale(1);}
+  to{transform:scale(1.08);}
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Animations */
+.pulse{animation:pulse 2s infinite;}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+.shake{animation:shake 0.4s;}
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  50%{transform:translateX(6px);}
+  75%{transform:translateX(-6px);}
+  100%{transform:translateX(0);}
+}
+
+.success{animation:success 0.6s;}
+@keyframes success{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+input{
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:16px;
+  width:240px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK PAGE -->
+<section id="lock" class="active">
+  <h1 class="pulse">🔐 Security Question</h1>
+
+  <p class="pulse" style="font-size:20px">
+    What words Krishna is always waiting to hear? 😅❤️
+  </p>
+
+  <input type="text" id="pass" placeholder="Type honestly… 😄">
+  <br><br>
+
+  <button onclick="unlock()">Unlock 💖</button>
+
+  <p style="font-size:14px;color:#777">
+    Hint: Three words. Rare. Powerful 😌
+  </p>
+</section>
+
+<!-- ROSE PAGE -->
+<section id="rose">
+  <h1>🌹 Happy Rose Day 🌹</h1>
+
+  <p style="font-size:18px">
+    This picture is us only 😂<br>
+    Adjust for now… surely one day we will recreate this 👩‍❤️‍👨
+  </p>
+
+  <img src="rose.jpg">
+  <br>
+  <button onclick="show('photos')">Next 💖</button>
+</section>
+
+<!-- PHOTOS PAGE -->
+<section id="photos">
+  <h1>📸 Our Memories ❤️</h1>
+
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+  <img src="photo3.jpg">
+  <img src="photo4.jpg">
+
+  <p style="font-size:18px">
+    Every picture is proof that we’re already something special 💕
+  </p>
+
+  <button onclick="show('proposal')">Next 💘</button>
+</section>
+
+<!-- PROPOSAL PAGE -->
+<section id="proposal">
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <p style="font-size:20px">
+    I know we’re already us…<br>
+    but still, I want to ask properly 😌❤️
+  </p>
+
+  <button onclick="yes()">YES 😍</button>
+  <button onclick="moveNo(this)">NO 🙈</button>
+</section>
+
+<!-- FINAL SCREEN -->
+<div id="final" style="
+  position:fixed;
+  inset:0;
+  background:#ff1e56;
+  color:white;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:999;
+">
+  <h1>❤️ I KNEW IT ❤️</h1>
+  <p style="font-size:22px">
+    Bug found: Missing YOU 💕<br><br>
+    Bug fixed successfully ✅<br>
+    Status: Forever Us 💍
+  </p>
+</div>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function unlock(){
+  let input=document.getElementById("pass");
+  let answer=input.value.trim().toLowerCase();
+
+  if(answer==="love you krishna"){
+    input.classList.add("success");
+    document.getElementById("music").play();
+    setTimeout(()=>show("rose"),600);
+  }else{
+    input.classList.add("shake");
+    setTimeout(()=>input.classList.remove("shake"),400);
+    alert("Still waiting 😄❤️");
+  }
+}
+
+function moveNo(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+function yes(){
+  document.getElementById("final").style.display="flex";
+
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.className="heart";
+    c.innerHTML=["💖","💘","🎉"][Math.floor(Math.random()*3)];
+    c.style.left=Math.random()*100+"%";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  }
+}
+
+// floating hearts
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"%";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
